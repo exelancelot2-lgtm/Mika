@@ -100,10 +100,12 @@ internal fun CapsuleController.openWindows(service: ScreenAccessibility): Overla
     val cardW = ball?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.CENTER_HORIZONTAL), ::outside) { CardOverlay() } }
     // 扇形一块窗口:点在它外面收起扇形(没开时什么都不做)
     val arcW = cardW?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.LEFT), ::closeArc) { ArcOverlay() } }
-    if (ball == null || cardW == null || arcW == null) {
+    val cancelHit = arcW?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.LEFT)) { CancelHitOverlay() } }
+    if (ball == null || cardW == null || arcW == null || cancelHit == null) {
         ball?.close()
         cardW?.close()
         panel?.close()
+        cancelHit?.close()
         failedOn = service
         Log.w(TAG, "capsule overlay unavailable, falling back to notifications")
         return null
@@ -112,6 +114,8 @@ internal fun CapsuleController.openWindows(service: ScreenAccessibility): Overla
     cardWindow = cardW
     arcWindow = arcW
     panelWindow = panel
+    cancelHitWindow = cancelHit
+    cancelHit.setVisible(false)
     windowOn = service
     syncWindowVisibility()
     // 新加的面板窗口先藏起来:没在说话时它不该在屏幕上留任何东西
@@ -174,6 +178,8 @@ internal fun CapsuleController.hide(clearLastLook: Boolean = false) {
     cardWindow = null
     panelWindow?.close()
     panelWindow = null
+    cancelHitWindow?.close()
+    cancelHitWindow = null
     arcWindow?.close()
     arcWindow = null
     launchJob?.cancel()
@@ -222,9 +228,9 @@ internal fun CapsuleController.syncWindowVisibility() {
  */
 internal fun CapsuleController.syncPanelWindow() {
     val w = panelWindow ?: return
-    // 扇形「说话」没有手指按着,面板上的「取消」要点得到:这时面板接触摸(压暗的那层也接住,不传给下面的 App);
-    // 长按说话时手指那一串在一颗上,面板仍不接
-    w.setTouchable(talkCancellable())
+    // 面板只是视觉层,始终不接触摸;单独的 cancelHitWindow 只覆盖「取消」圆,其余屏幕触摸直达下面的 App。
+    w.setTouchable(false)
+    cancelHitWindow?.setVisible(talkCancellable())
     if (talk.active) {
         w.setFullScreen(true)
         w.setVisible(true)
