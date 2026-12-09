@@ -20,6 +20,7 @@ internal fun CapsuleController.render(s: Snapshot) {
         window = null
         cardWindow = null
         panelWindow = null
+        cancelHitWindow = null
         arcWindow = null
         arcOpen = false
         arcClosing = false
@@ -230,7 +231,7 @@ internal fun CapsuleController.syncPanelWindow() {
     val w = panelWindow ?: return
     // 面板只是视觉层,始终不接触摸;单独的 cancelHitWindow 只覆盖「取消」圆,其余屏幕触摸直达下面的 App。
     w.setTouchable(false)
-    cancelHitWindow?.setVisible(talkCancellable())
+    cancelHitWindow?.setVisible(false)
     if (talk.active) {
         w.setFullScreen(true)
         w.setVisible(true)
