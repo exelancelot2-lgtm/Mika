@@ -2,6 +2,7 @@ package com.wangzan101.mika.capsule
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -83,6 +84,9 @@ internal fun CapsuleController.VoicePanelOverlay() {
         CapsuleVoicePanel(
             talk, top, bottom.coerceAtLeast(top), a?.insetTop ?: 0, a?.insetBottom ?: 0, tapSends = talkInto != null,
             onCancel = if (talkInto != null) ::cancelTalk else null,
+            onCancelPosition = { rect ->
+                cancelHitWindow?.place(OverlayPlacement(android.view.Gravity.TOP or android.view.Gravity.LEFT, rect.left.toInt(), rect.top.toInt()))
+            },
         )
     }
 }
@@ -163,3 +167,10 @@ internal fun CapsuleController.reasonLabel(reason: String): String? = when (reas
     // 「需要你决定」接在「需要你：」后面重复了,用模型写的话
     else -> null
 }?.let(context::getString)
+
+
+/** Transparent, precisely-sized hit target over the visible cancel circle. */
+@Composable
+internal fun CapsuleController.CancelHitOverlay() {
+    Box(Modifier.size(62.dp).clickable(onClick = ::cancelTalk))
+}
