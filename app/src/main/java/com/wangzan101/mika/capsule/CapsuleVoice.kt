@@ -355,6 +355,7 @@ private const val DIM = 0.28f
 internal fun CapsuleVoicePanel(
     talk: CapsuleTalk, anchorTop: Int, anchorBottom: Int, insetTop: Int, insetBottom: Int, tapSends: Boolean = false,
     onCancel: (() -> Unit)? = null,
+    onCancelPosition: ((Rect) -> Unit)? = null,
 ) {
     if (!talk.active) return
     val c = MikaTheme.colors
@@ -374,6 +375,7 @@ internal fun CapsuleVoicePanel(
             Targets(talk, show = (talk.byTouch || tapCancel != null) && !talk.released, onCancel = tapCancel) { cancel, edit ->
                 talk.cancelAt = cancel.onScreen()
                 talk.editAt = edit.onScreen()
+                onCancelPosition?.invoke(talk.cancelAt)
             }
             Panel(talk, state, below, tapSends)
         },
