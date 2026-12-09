@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.TransformOrigin
+import com.wangzan101.mika.cap.phone.a11y.OverlayPlacement
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
@@ -86,6 +87,7 @@ internal fun CapsuleController.VoicePanelOverlay() {
             onCancel = if (talkInto != null) ::cancelTalk else null,
             onCancelPosition = { rect ->
                 cancelHitWindow?.place(OverlayPlacement(android.view.Gravity.TOP or android.view.Gravity.LEFT, rect.left.toInt(), rect.top.toInt()))
+                cancelHitWindow?.setVisible(talkCancellable())
             },
         )
     }
