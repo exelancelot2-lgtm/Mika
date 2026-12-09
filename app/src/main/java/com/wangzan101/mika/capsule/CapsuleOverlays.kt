@@ -87,6 +87,7 @@ internal fun CapsuleController.VoicePanelOverlay() {
             onCancel = if (talkInto != null) ::cancelTalk else null,
             onCancelPosition = { rect ->
                 cancelHitWindow?.place(OverlayPlacement(android.view.Gravity.TOP or android.view.Gravity.LEFT, rect.left.toInt(), rect.top.toInt()))
+                cancelHitPositioned = true
                 cancelHitWindow?.setVisible(talkCancellable())
             },
         )
