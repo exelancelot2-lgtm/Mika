@@ -233,6 +233,7 @@ class CapsuleController(
     internal var panelWindow: OverlayWindow? = null
     /** 说话面板上仅覆盖取消圆的触摸窗口;整屏面板本身始终不接触摸。 */
     internal var cancelHitWindow: OverlayWindow? = null
+    internal var cancelHitPositioned = false
     /** 窗口加在哪个服务实例上;服务换了,旧窗口已随旧实例拆掉。 */
     internal var windowOn: ScreenAccessibility? = null
     /** 在这个服务实例上加窗口失败过:不再试,等服务重连。 */
