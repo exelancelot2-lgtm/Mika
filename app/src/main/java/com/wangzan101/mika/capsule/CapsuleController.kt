@@ -231,6 +231,8 @@ class CapsuleController(
     internal var arcWindow: OverlayWindow? = null
     /** 长按说话时的面板,在一颗那个窗口下面(压暗不盖住胶囊);平时空着没有大小。加不上时不能长按说话。 */
     internal var panelWindow: OverlayWindow? = null
+    /** 说话面板上仅覆盖取消圆的触摸窗口;整屏面板本身始终不接触摸。 */
+    internal var cancelHitWindow: OverlayWindow? = null
     /** 窗口加在哪个服务实例上;服务换了,旧窗口已随旧实例拆掉。 */
     internal var windowOn: ScreenAccessibility? = null
     /** 在这个服务实例上加窗口失败过:不再试,等服务重连。 */
