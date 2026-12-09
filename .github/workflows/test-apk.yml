@@ -3,6 +3,9 @@ name: Mika Fix APK
 # Build a debug APK from any branch on demand (Actions › Mika Fix APK › Run workflow).
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
