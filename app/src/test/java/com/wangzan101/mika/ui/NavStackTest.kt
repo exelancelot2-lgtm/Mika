@@ -93,4 +93,14 @@ class NavStackTest {
         nav.leave(Route.VoiceCall)
         assertEquals(listOf(Route.Chat, Route.CallMode), nav.stack)
     }
+    @Test fun specialModeIsAnIsolatedPageAndCanReturnToNormalChat() {
+        val nav = NavStack()
+        nav.pushFromDrawer(Route.SpecialMode)
+        assertEquals(Route.SpecialMode, nav.current)
+        assertEquals(listOf(Route.Chat, Route.SpecialMode), nav.stack)
+        assertTrue(nav.back())
+        assertEquals(Route.Chat, nav.current)
+        assertTrue(nav.reopenDrawer)
+    }
+
 }

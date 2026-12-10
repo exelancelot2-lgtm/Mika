@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - feat/mika-hey-mika-special-mode
 
 permissions:
   contents: read
