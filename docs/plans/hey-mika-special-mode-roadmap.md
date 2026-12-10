@@ -15,7 +15,8 @@ Mika keeps its current assistant experience as the default. A separate Special M
 - Keep keyword spotting separate from the existing OfflineRecognizer speech-to-text backend.
 - Start with the GigaSpeech Zipformer KWS model only as an English-model experiment. Validate Turkish-speaker "Hey Mika" samples, false accepts, misses, battery, and warm-start latency on the target POCO X7 Pro before enabling it as a recommended model.
 - Do not claim reliable Turkish recognition until a Turkish-capable model or measured validation exists.
-- On detection, debounce/cool down, release or hand off the KWS microphone cleanly, then invoke the existing default-assistant session through MikaVoiceInteractionService.showSession(). Do not create a parallel chat/voice stack.
+- [x] Add a small monotonic-time cooldown gate and unit tests to prevent duplicate detections from opening multiple sessions.
+- On detection, use the gate, release or hand off the KWS microphone cleanly, then invoke the existing default-assistant session through MikaVoiceInteractionService.showSession(). Do not create a parallel chat/voice stack.
 - Handle audio focus/recording conflicts, permission revocation, service restart, model load failure, and notification stop actions. If microphone access is unavailable, fail closed and explain why.
 
 ### 2. Fast command path
@@ -79,6 +80,7 @@ Mika keeps its current assistant experience as the default. A separate Special M
 
 - The feature branch now contains the first Special Mode UI and navigation integration. Normal Chat remains a separate root route; leaving the workspace returns to Chat or the previous page.
 - Added a navigation unit test for entering Special Mode from the drawer and returning.
-- The branch-specific debug APK workflow was enabled so a push to this feature branch starts the existing test-and-build job.
+- The branch-specific debug APK workflow was updated to include this feature branch. The GitHub Actions API currently reports zero workflow runs, so build/test execution is still unverified and may need a manual Actions dispatch.
+- Added a standalone wake-word cooldown gate and three unit tests; the test suite has not yet been executed.
 - Not yet verified: Gradle compilation, unit tests, APK artifact, wake-word model/audio integration, Turkish detection, voice-command routing, News Briefing, and dedicated language lessons.
 - Do not merge until CI passes and the wake-word feature is validated on the target device.
