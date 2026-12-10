@@ -32,6 +32,8 @@ Mika keeps its current assistant experience as the default. A separate Special M
 
 - [x] Add a separate workspace route and a dedicated sidebar shortcut.
 - [x] Add an initial dashboard that opens existing Teach, Memory, Plans, and speech-model pages.
+- [x] Add a lightweight animated deep-space backdrop with slowly drifting nebula gradients and stars.
+- [x] Add a Turkish entry greeting using Android system text-to-speech: “Özel Mod'a giriş yapılıyor efendim.” (requires a Turkish system voice installed).
 - [ ] Add voice command entry/exit and persistent section state.
 - Separate workspace and state; normal Mika remains the default and is not modified by entering or leaving Special Mode.
 - Main areas: Learn (English and other languages), Study/Teach, News Briefing, Future Planner, and saved goals/projects.
@@ -79,6 +81,7 @@ Mika keeps its current assistant experience as the default. A separate Special M
 ## Current implementation checkpoint (2026-12-10)
 
 - The feature branch now contains the first Special Mode UI and navigation integration. Normal Chat remains a separate root route; leaving the workspace returns to Chat or the previous page.
+- The Special Mode entrance now has a locally rendered, slowly drifting deep-space/nebula visual and a Turkish TTS greeting. The greeting depends on the device having a supported Turkish system voice.
 - Added a navigation unit test for entering Special Mode from the drawer and returning.
 - The branch-specific debug APK workflow was updated to include this feature branch. The GitHub Actions API currently reports zero workflow runs, so build/test execution is still unverified and may need a manual Actions dispatch.
 - Added a standalone wake-word cooldown gate and three unit tests; the test suite has not yet been executed.
