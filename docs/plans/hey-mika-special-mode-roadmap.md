@@ -1,6 +1,6 @@
 # Mika: Hey Mika + Special Mode implementation plan
 
-Status: implementation roadmap; no wake-word service is enabled by this document.
+Status: Special Mode navigation/dashboard MVP committed on the feature branch. Wake-word service is not implemented or enabled yet.
 
 ## Product goals
 
@@ -29,6 +29,9 @@ Mika keeps its current assistant experience as the default. A separate Special M
 
 ### 3. Special Mode
 
+- [x] Add a separate workspace route and a dedicated sidebar shortcut.
+- [x] Add an initial dashboard that opens existing Teach, Memory, Plans, and speech-model pages.
+- [ ] Add voice command entry/exit and persistent section state.
 - Separate workspace and state; normal Mika remains the default and is not modified by entering or leaving Special Mode.
 - Main areas: Learn (English and other languages), Study/Teach, News Briefing, Future Planner, and saved goals/projects.
 - Reuse existing capabilities where appropriate: TeachRuntime/TeachScreen, proactive learning/digest components, memory, task/workflow runtime, voice input/output, and existing chat/project stores.
@@ -70,3 +73,12 @@ Mika keeps its current assistant experience as the default. A separate Special M
 - User can see and stop listening at any time; normal mic/voice input continues to work after wake detection.
 - Special Mode can be entered/exited without losing or altering normal Mika conversations.
 - Existing tests pass and Codemagic debug APK build succeeds before a release candidate is offered.
+
+
+## Current implementation checkpoint (2026-12-10)
+
+- The feature branch now contains the first Special Mode UI and navigation integration. Normal Chat remains a separate root route; leaving the workspace returns to Chat or the previous page.
+- Added a navigation unit test for entering Special Mode from the drawer and returning.
+- The branch-specific debug APK workflow was enabled so a push to this feature branch starts the existing test-and-build job.
+- Not yet verified: Gradle compilation, unit tests, APK artifact, wake-word model/audio integration, Turkish detection, voice-command routing, News Briefing, and dedicated language lessons.
+- Do not merge until CI passes and the wake-word feature is validated on the target device.
