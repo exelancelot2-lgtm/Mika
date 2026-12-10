@@ -156,6 +156,7 @@ import com.wangzan101.mika.task.ui.TaskPlaybackScreen
 import com.wangzan101.mika.task.ui.TaskReportScreen
 import com.wangzan101.mika.task.ui.TaskReportViewModel
 import com.wangzan101.mika.teach.ui.TeachScreen
+import com.wangzan101.mika.special.ui.SpecialModeScreen
 import com.wangzan101.mika.voice.ui.RealtimeVoiceScreen
 import com.wangzan101.mika.voice.ui.SpeechModelScreen
 import com.wangzan101.mika.voice.ui.VoiceCatalogScreen
@@ -1077,6 +1078,15 @@ private fun MikaRoot(
             app.teach,
             onBack = { nav.back() },
         )
+        Route.SpecialMode -> SpecialModeScreen(
+            onBack = back,
+            onOpenTeach = { nav.push(Route.Teach) },
+            onOpenLearning = { nav.push(Route.Memory) },
+            onOpenMemory = { nav.push(Route.Memory) },
+            onOpenPlans = { nav.push(Route.Plans) },
+            onOpenSpeech = { nav.push(Route.SpeechModel) },
+            onOpenChat = { nav.reset() },
+        )
         Route.Screens -> ScreensScreen(app.taskState, onBack = back, onOpenConversation = {
             app.chat.openConversation(it)
             nav.reset()
@@ -1114,6 +1124,7 @@ private fun MikaRoot(
                 onMemory = { openFromSidebar(Route.Memory) },
                 onBrowser = { openFromSidebar(Route.Browser) },
                 onTeach = { app.teach.prefill(""); openFromSidebar(Route.Teach) },
+                onSpecialMode = { openFromSidebar(Route.SpecialMode) },
                 onCalls = { openFromSidebar(Route.Calls) },
                 frames = if (nav.current == Route.Chat) app.taskState.frames else null,
                 operationRun = app.taskState::run,
