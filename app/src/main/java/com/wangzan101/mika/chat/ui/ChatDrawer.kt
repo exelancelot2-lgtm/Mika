@@ -77,6 +77,7 @@ fun ChatDrawer(
     onMemory: () -> Unit = {},
     onBrowser: () -> Unit = {},
     onTeach: () -> Unit = {},
+    onSpecialMode: () -> Unit = {},
     onCalls: () -> Unit = {},
     onScreens: () -> Unit = {},
     onSettings: () -> Unit,
@@ -151,7 +152,7 @@ fun ChatDrawer(
         }
         if (!searchActive && !selecting && !archivedView) {
             // 三项主要能力常驻在顶上;其余功能在设置里
-            DrawerShortcuts(onBrowser, onTeach, onCalls, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+            DrawerShortcuts(onBrowser, onTeach, onCalls, onSpecialMode, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
             if (permanent) onShowScreen?.let {
                 Column(Modifier.padding(horizontal = 12.dp)) { NavEntry(MikaIcons.Screens, stringResource(R.string.screens_preview), onClick = it) }
             }
