@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
 import java.util.Locale
 
@@ -57,7 +56,6 @@ fun SpecialModeScreen(
     onOpenSpeech: () -> Unit,
     onOpenChat: () -> Unit,
 ) {
-    val colors = MikaTheme.colors
     val context = LocalContext.current
     BackHandler(onBack = onBack)
     SpecialModeGreeting(context)
