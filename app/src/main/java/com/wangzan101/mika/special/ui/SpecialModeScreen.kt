@@ -2,6 +2,7 @@ package com.wangzan101.mika.special.ui
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -26,6 +27,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +61,8 @@ fun SpecialModeScreen(
 ) {
     val context = LocalContext.current
     BackHandler(onBack = onBack)
-    SpecialModeGreeting(context)
+    var greetingSpeaking by remember { mutableStateOf(false) }
+    SpecialModeGreeting(context) { greetingSpeaking = it }
 
     Box(Modifier.fillMaxSize().background(Color(0xFF070B1A))) {
         NebulaBackdrop()
@@ -86,7 +92,7 @@ fun SpecialModeScreen(
                 )
             }
 
-            EntryPanel()
+            EntryPanel(speaking = greetingSpeaking)
 
             Text(
                 "Komuta merkezi hazır. Nereden başlayalım efendim?",
@@ -137,7 +143,7 @@ fun SpecialModeScreen(
 }
 
 @Composable
-private fun SpecialModeGreeting(context: Context) {
+private fun SpecialModeGreeting(context: Context, onSpeakingChange: (Boolean) -> Unit) {
     DisposableEffect(context) {
         var engine: TextToSpeech? = null
         val tts = TextToSpeech(context.applicationContext) { status ->
@@ -153,7 +159,15 @@ private fun SpecialModeGreeting(context: Context) {
             }
         }
         engine = tts
+        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) { onSpeakingChange(true) }
+            override fun onDone(utteranceId: String?) { onSpeakingChange(false) }
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) { onSpeakingChange(false) }
+            override fun onError(utteranceId: String?, errorCode: Int) { onSpeakingChange(false) }
+        })
         onDispose {
+            onSpeakingChange(false)
             engine?.stop()
             engine?.shutdown()
             engine = null
@@ -162,7 +176,7 @@ private fun SpecialModeGreeting(context: Context) {
 }
 
 @Composable
-private fun EntryPanel() {
+private fun EntryPanel(speaking: Boolean) {
     val transition = rememberInfiniteTransition(label = "mika-nebula")
     val drift by transition.animateFloat(
         initialValue = -0.12f,
@@ -182,6 +196,7 @@ private fun EntryPanel() {
     ) {
         Text("BAĞLANTI KURULDU", style = MikaType.Hint, color = Color(0xFF9DE5E0))
         Text("Özel Mod'a giriş yapılıyor efendim.", style = MikaType.BodyStrong, color = Color(0xFFF3F6FF))
+        VoiceOrb(speaking = speaking)
         Text(
             "Bilgi • keşif • öğrenme • gelecek",
             style = MikaType.Hint,
@@ -208,6 +223,42 @@ private fun EntryPanel() {
                 radius = height * 0.82f,
                 center = Offset(width * (0.82f - drift * 0.24f), height * 0.55f),
             )
+        }
+    }
+}
+
+@Composable
+private fun VoiceOrb(speaking: Boolean) {
+    val transition = rememberInfiniteTransition(label = "mika-voice-orb")
+    val pulse by transition.animateFloat(
+        initialValue = 0.94f,
+        targetValue = if (speaking) 1.14f else 0.98f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(if (speaking) 260 else 1_700, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "voice-pulse",
+    )
+    Box(Modifier.fillMaxWidth().height(126.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            val base = 34.dp.toPx() * pulse
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(Color(0x887E83FF), Color(0x447E83FF), Color.Transparent),
+                    center = Offset(cx, cy), radius = base * 2.05f,
+                ),
+                radius = base * 2.05f, center = Offset(cx, cy),
+            )
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(Color(0xFFE6F4FF), Color(0xFF7B8DFF), Color(0xFF45D9CB), Color(0x663C4DB8)),
+                    center = Offset(cx - base * 0.22f, cy - base * 0.24f), radius = base * 1.22f,
+                ),
+                radius = base * pulse, center = Offset(cx, cy),
+            )
+            drawCircle(Color(0x99FFFFFF), radius = base * 0.24f, center = Offset(cx - base * 0.30f, cy - base * 0.34f))
         }
     }
 }
