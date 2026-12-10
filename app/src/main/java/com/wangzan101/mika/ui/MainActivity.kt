@@ -1081,7 +1081,6 @@ private fun MikaRoot(
         Route.SpecialMode -> SpecialModeScreen(
             onBack = back,
             onOpenTeach = { nav.push(Route.Teach) },
-            onOpenLearning = { nav.push(Route.Memory) },
             onOpenMemory = { nav.push(Route.Memory) },
             onOpenPlans = { nav.push(Route.Plans) },
             onOpenSpeech = { nav.push(Route.SpeechModel) },
