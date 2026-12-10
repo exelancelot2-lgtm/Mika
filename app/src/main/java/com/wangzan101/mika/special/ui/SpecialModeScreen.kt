@@ -21,14 +21,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.wangzan101.mika.ui.theme.MikaType
 import java.util.Locale
 
-private const val ENTRY_GREETING = "Özel Mod'a geçiliyor efendim."
+private const val ENTRY_GREETING = "Özel Mod'a giriş yapılıyor efendim."
 
 /**
  * A separate workspace for Mika's learning and planning tools.
@@ -183,7 +181,7 @@ private fun EntryPanel() {
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text("BAĞLANTI KURULDU", style = MikaType.Hint, color = Color(0xFF9DE5E0))
-        Text("Özel Mod'a geçiliyor efendim.", style = MikaType.BodyStrong, color = Color(0xFFF3F6FF))
+        Text("Özel Mod'a giriş yapılıyor efendim.", style = MikaType.BodyStrong, color = Color(0xFFF3F6FF))
         Text(
             "Bilgi • keşif • öğrenme • gelecek",
             style = MikaType.Hint,
