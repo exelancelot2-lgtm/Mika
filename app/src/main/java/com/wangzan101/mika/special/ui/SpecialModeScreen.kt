@@ -128,7 +128,7 @@ private fun WorkspaceCard(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Text(title, style = MikaType.Section, color = colors.ink)
+        Text(title, style = MikaType.BodyStrong, color = colors.ink)
         Text(description, style = MikaType.Body, color = colors.ink2)
         Text(action, style = MikaType.Hint, color = colors.ink)
     }
